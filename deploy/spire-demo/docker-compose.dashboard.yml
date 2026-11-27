@@ -14,6 +14,8 @@ services:
       ATTESTA_USERS_FILE: /run/attesta/users.json
       ATTESTA_SESSION_SECRET_FILE: /run/attesta/session_secret
       ATTESTA_IDENTITY_FILE: /run/attesta/identity/snapshot.json
+      ATTESTA_GITHUB_FILE: /run/attesta/github.json
+      ATTESTA_PUBLIC_URL: http://127.0.0.1:3000
     ports:
       - "127.0.0.1:3000:3000"
     volumes:
@@ -21,6 +23,8 @@ services:
       # Sign-in secrets as files (created by scripts/dashboard-up.sh; .runtime is gitignored).
       - ./.runtime/dashboard_users.json:/run/attesta/users.json:ro
       - ./.runtime/dashboard_session_secret:/run/attesta/session_secret:ro
+      # Optional GitHub sign-in: {"client_id","client_secret","users":[logins]}. Empty file = disabled.
+      - ./.runtime/github_oauth.json:/run/attesta/github.json:ro
       # SPIRE snapshot (a folder, so atomic replacement is seen); written by scripts/identity-snapshot.sh.
       - ./.runtime/identity:/run/attesta/identity:ro
     tmpfs: ["/tmp", "/app/.next/cache"]

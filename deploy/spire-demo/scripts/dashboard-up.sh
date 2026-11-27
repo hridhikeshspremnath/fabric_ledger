@@ -9,6 +9,7 @@
 [[ -n "${ATTESTA_DASHBOARD_DIR:-}" ]] || die "set ATTESTA_DASHBOARD_DIR in .env (path to the dashboard checkout)"
 "$(dirname "${BASH_SOURCE[0]}")/register.sh"
 mkdir -p "$RUNTIME_DIR"
+[[ -f "$RUNTIME_DIR/github_oauth.json" ]] || { echo "{}" > "$RUNTIME_DIR/github_oauth.json"; chmod 600 "$RUNTIME_DIR/github_oauth.json"; }   # GitHub sign-in stays off until filled in
 dc --profile dashboard build dashboard
 "$(dirname "${BASH_SOURCE[0]}")/identity-snapshot.sh"   # the Workload Identity page reads this
 "$(dirname "${BASH_SOURCE[0]}")/dashboard-user.sh" --init
