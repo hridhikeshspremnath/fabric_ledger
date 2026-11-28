@@ -1,0 +1,20 @@
+# Scores the dependencies in ci-demo/requirements.txt through the Attesta scoring service.
+# The job asks GitHub for an OIDC token (id-token: write); the scorer verifies it, which is what
+# lets a decision be ALLOW instead of REVIEW. Needs repo secret ATTESTA_API_TOKEN and
+# repo variable ATTESTA_API_URL (the HTTPS address of the scorer).
+name: attesta-scan
+on: workflow_dispatch
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/attesta-scan
+        with:
+          api-url: ${{ vars.ATTESTA_API_URL }}
+          api-token: ${{ secrets.ATTESTA_API_TOKEN }}
+          paths: ci-demo/requirements.txt
+          fail-on: BLOCK
